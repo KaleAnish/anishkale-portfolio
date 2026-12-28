@@ -6,6 +6,47 @@
 //                    → projects → publications → certifications → beyondWork → contact
 // =============================================================================
 
+export type Project = {
+  title: string;
+  description: string;
+  impact: string; // one-line result, shown on every card
+  tech: string[];
+  links: {
+    github: string | null; // null = repo not public (shows a badge instead)
+    demo?: string;
+    docs?: string;
+  };
+  team?: string; // e.g. "Team of 4"
+  // Only used by the featured project:
+  featured?: boolean;
+  stats?: { value: string; label: string }[];
+  bullets?: string[];
+  // Live uptime line. Leave apiKey empty to hide it.
+  // Use ONLY a "monitor-specific" UptimeRobot key here (it starts with "m").
+  // Everyone can see this file, so never paste your main account key.
+  uptime?: { apiKey: string; statusPage?: string };
+};
+
+export type Experience = {
+  role: string;
+  company: string;
+  logo?: string;
+  logoAlt: string;
+  logoDark: boolean;
+  period: string;
+  bullets: string[];
+  links?: { label: string; url: string }[]; // shown as small buttons under the bullets
+};
+
+export type Publication = {
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  links: { paper?: string; article?: string; doi?: string; citation?: string };
+  placeholder?: boolean;
+};
+
 export const PORTFOLIO = {
 
   // ---------------------------------------------------------------------------
@@ -15,7 +56,7 @@ export const PORTFOLIO = {
   // ---------------------------------------------------------------------------
   personalInfo: {
     name: "Anish A. Kale",
-    title: "Building Data Science & Machine Learning Systems | Data Analytics | Geospatial & Multimodal AI",
+    title: "AI, Machine Learning & Data Engineer",
     location: "California, USA",
     tagline:
       "Designing and deploying applied machine learning solutions across multimodal search, geospatial analytics, responsible AI, and data-driven decision support.",
@@ -34,13 +75,15 @@ export const PORTFOLIO = {
   // Add, remove, or reorder paragraphs freely.
   // ---------------------------------------------------------------------------
   about: [
-  "I hold an M.S. in Computational Data Science from the University of California, Riverside, building on an applied background at the intersection of Electrical Engineering, machine learning, and quantitative analytics. I currently work as a Staff Research Associate at UCR's Centre for Liberatory AI Research (CLAIR), on a joint research collaboration with Cornell University.",
+    "I build ML systems and data pipelines, from retrieval-augmented search to large-scale analytics, that hold up under real-world constraints.",
 
-  "I build end-to-end systems across supervised and reinforcement learning, computer vision, multimodal retrieval, retrieval-augmented generation, and financial risk modeling, with a focus on responsible AI and real-world applications.",
+    "At UC Riverside's Center for Liberatory AI Research (CLAIR), I build privacy-aware data pipelines for large-scale behavioral research with Cornell University. Before that, at Mercedes-Benz India, I worked with SAP ERP, inventory and international claims data across 10+ vehicle models.",
 
-  "I apply statistical rigor and systems-level thinking to complex datasets, particularly in contexts that require both technical depth and business understanding. My interests span domains such as finance, energy systems, and geospatial intelligence, with a focus on building multidisciplinary data-driven systems that create meaningful and practical impact.",
-],
-  
+    "I also build end-to-end projects on my own, from data and retrieval through to evaluation, APIs and deployment.",
+
+    "I hold an M.S. in Computational Data Science from UC Riverside and a B.Tech. in Electrical Engineering, with a minor in Financial Engineering, from COEP.",
+  ],
+
   // ---------------------------------------------------------------------------
   // EDUCATION
   // Shown inside the Experience section (03), above work history.
@@ -65,20 +108,18 @@ export const PORTFOLIO = {
   // Add a new category by adding a new key. Skills render as pill badges.
   // ---------------------------------------------------------------------------
   skills: {
-    "Programming": ["Python", "SQL", "C++", "R", "MATLAB"],
-    "ML / AI": [
-      "PyTorch", "Scikit-learn", "NumPy", "Pandas", "LoRA",
-      "Computer Vision", "Reinforcement Learning", "SHAP", "LIME",
-      "Hyperparameter Tuning",
+    "Programming & Core Frameworks": [
+      "Python", "SQL", "C++", "R", "MATLAB", "FastAPI", "React/TypeScript",
+      "Pandas", "NumPy", "Data Structures & Algorithms",
     ],
-    "Data Systems": [
-      "PostGIS", "FAISS", "Apache Spark", "Spark SQL", "NoSQL",
-      "MapReduce", "ETL Pipelines", "Database Management",
-      "Large-Scale Distributed Data Processing", "Feature Engineering",
+    "AI / ML": [
+      "RAG", "Hybrid Retrieval (BM25, RRF)", "Vector Search (FAISS)", "Embeddings",
+      "Retrieval Evaluation", "LLM Fine-tuning (LoRA)", "LangGraph", "MCP", "NLP",
+      "PyTorch", "Scikit-learn", "Computer Vision", "Reinforcement Learning", "SHAP/LIME",
     ],
-    "Analytics / Business Tools": [
-      "Tableau", "Power BI", "Excel", "SAP ERP",
-      "Business Finance", "Statistical Modelling",
+    "Tools & Engineering": [
+      "Docker", "GitHub Actions CI/CD", "Oracle Cloud", "Cloudflare R2", "LiteLLM",
+      "Sentence Transformers", "Apache Spark", "PostGIS", "SAP ERP", "Power BI", "Tableau",
     ],
     "Languages": ["English", "German", "Hindi", "Marathi"],
   },
@@ -93,18 +134,33 @@ export const PORTFOLIO = {
   // ---------------------------------------------------------------------------
   experience: [
     {
-      role: "Staff Research Associate",
-      company: "UCR Centre for Liberatory AI Research (CLAIR) Lab",
+      role: "Data Scientist, Staff Research Associate",
+      company: "UCR Center for Liberatory AI Research (CLAIR)",
       logo: "/logos/ucr.png",
       logoAlt: "University of California, Riverside",
       logoDark: false,
-      period: "01/2026 – Present",
+      period: "08/2026 – Present",
       bullets: [
-        "Built and tested privacy-aware Instagram and YouTube data-donation workflows, improving participant guidance, validation, and extractor reliability across heterogeneous platform exports",
-
-        "Engineering reproducible pipelines to clean, merge, de-identify, relabel, and validate raw longitudinal research datasets",
-
-        "Aligning survey observations with intervention timelines to enable longitudinal analysis of behavioral and digital-platform outcomes",
+        "Build end-to-end data pipelines linking 100+ GB of Instagram and YouTube data, in a research collaboration with Cornell University",
+        "Engineered a 13-stage privacy-preserving data governance protocol using HMAC pseudonymization and on-premise NLP across 10 bilingual themes",
+        "Apply causal time-series methods, including interrupted time series and change-point detection, to longitudinal behavioral data",
+      ],
+    },
+    {
+      role: "Graduate Student Research Assistant",
+      company: "UCR Center for Liberatory AI Research (CLAIR)",
+      logo: "/logos/ucr.png",
+      logoAlt: "University of California, Riverside",
+      logoDark: false,
+      period: "01/2026 – 08/2026",
+      bullets: [
+        "Supported the lab's behavioral research with statistical data analysis",
+        "Helped complete the lab's website in Figma Sites and took it live at ucrclair.org",
+        "Resolved the domain verification and routing issues blocking the launch (A, CNAME and TXT records on Gandi DNS), then set up uptime monitoring",
+      ],
+      links: [
+        { label: "Visit the CLAIR website", url: "https://ucrclair.org" },
+        { label: "My CLAIR profile", url: "https://ucrclair.org/faculty-detail-page/anish-kale-he-him" },
       ],
     },
     {
@@ -115,73 +171,101 @@ export const PORTFOLIO = {
       logoDark: true, // mercedes.png has a dark background — keep logoDark: true
       period: "05/2023 – 07/2023",
       bullets: [
-        "SAP ERP-based database management across 10+ vehicle models",
-        "Automated validation and analysis of INR 10 million worth of international claims using Excel, Power BI, Tableau/SQL",
-        "Supplier audit and procurement workflow support with KPI dashboards and INCOTERMS documentation",
+        "Streamlined SAP ERP databases and inventory data across 10+ vehicle models, supporting KPI tracking and plant output forecasts",
+        "Automated validation and analysis of INR 10 million in international claims using SQL, Excel, Power BI and Tableau",
+        "Conducted supplier audits and built KPI dashboards and INCOTERMS documentation, improving component claim traceability by 45%",
       ],
     },
-  ],
+  ] as Experience[],
 
   // ---------------------------------------------------------------------------
   // PROJECTS
-  // Array shown in section 04. Most recent / most impressive first.
+  // Array shown in section 04, in this order: resume projects first, then the rest.
+  // To move a project, cut its whole { ... } block and paste it elsewhere.
   // links.github: full GitHub URL, or null if the repo is private
   // tech: array of technology/tool strings shown as badges
   // impact: one-line quantified outcome or key result
   // ---------------------------------------------------------------------------
   projects: [
     {
-      title: "Fine-Grained Multimodal Search with LoRA-Tuned CLIP & OOD Detection",
-      description:
-        "Built a CLIP-based image-text retrieval system using LoRA fine-tuning, segmentation, OOD detection, and FAISS indexing.",
-      tech: ["Python", "PyTorch", "CLIP", "LoRA", "FAISS", "Hugging Face"],
-      impact: "~27% Top-1 retrieval precision on Flickr8k and sub-100ms query latency.",
-      links: { github: "https://github.com/KaleAnish/clip-multimodal-search-engine" },
+      title: "FinanceRAG",
+      featured: true,
+      description: "Ask questions about SEC filings. Get answers you can check.",
+      impact: "0.85 MRR@5 and 97.7% Hit@5 across 50 test questions, with a live demo.",
+      stats: [
+        { value: "2,201", label: "SEC filings" },
+        { value: "161K", label: "passages" },
+        { value: "0.85", label: "MRR@5" },
+        { value: "97.7%", label: "Hit@5" },
+      ],
+      bullets: [
+        "Hybrid RAG over 10-K, 10-Q and 8-K filings from 50 companies, combining FAISS and BM25 with Reciprocal Rank Fusion.",
+        "Evaluated TREC-style on 50 questions and 444 blind relevance judgments. Beats BM25 by 13.9% on MRR and ties dense search.",
+        "Rejects and retries answers with missing or invalid citations. In testing, all 40 answers had valid citations, and all 7 unanswerable questions were declined.",
+        "FastAPI backend in Docker on Oracle Cloud, with a React/TypeScript frontend. GitHub Actions tests, builds and deploys every change, and an MCP server lets AI assistants query it.",
+      ],
+      tech: ["Python", "FastAPI", "React/TypeScript", "FAISS", "BM25", "LiteLLM", "Docker", "GitHub Actions", "Cloudflare R2", "MCP"],
+      links: {
+        github: "https://github.com/KaleAnish/FinanceRAG-Analyst",
+        demo: "https://financerag.anishkale.dev",
+        docs: "https://api.financerag.anishkale.dev/docs",
+      },
+      uptime: { apiKey: "", statusPage: "" },
     },
     {
-      title: "GeoQuery: Natural-Language-Driven Geospatial Analytics Platform",
+      title: "GeoQuery: Natural-Language Geospatial Analytics",
       description:
-        "Built a Streamlit system that translates natural language questions into PostGIS spatial SQL with interactive map visualizations.",
-      tech: ["Python", "Streamlit", "PostGIS", "SQL", "LLM Orchestration", "Groq"],
-      impact: "Enabled multi-state spatial operations with hybrid LLM + rule-based fallback logic.",
+        "A Streamlit app that turns plain-English questions into PostGIS spatial SQL and shows the answer on an interactive map. Uses LLM orchestration with rule-based fallbacks.",
+      impact: "96% query correctness, with 20–80× lower latency through Groq.",
+      tech: ["Python", "Streamlit", "PostGIS", "SQL", "Groq"],
       links: { github: "https://github.com/KaleAnish/geoquery-chat-with-the-map-nl2sql" },
     },
     {
-      title: "Data Bias Mitigation in Financial Credit Scoring",
+      title: "Multimodal Search with LoRA-Tuned CLIP & OOD Detection",
       description:
-        "Applied fairness-aware preprocessing and postprocessing methods on credit scoring models using age as a protected attribute.",
-      tech: ["Python", "Scikit-learn", "SMOTE", "Logistic Regression", "SVM", "Decision Trees", "Random Forest"],
-      impact:
-        "Random Forest achieved 90.1% recall while reducing age-based outcome disparity by 23 percentage points.",
-      links: { github: null }, // repo is private — set to a URL string when public
+        "An image-text search engine built on OpenAI's CLIP, with segmentation, LoRA fine-tuning, out-of-distribution detection and FAISS indexing.",
+      impact: "~27% Top-1 retrieval precision on Flickr8k and sub-100ms query latency.",
+      tech: ["Python", "PyTorch", "CLIP", "LoRA", "FAISS"],
+      links: { github: "https://github.com/KaleAnish/clip-multimodal-search-engine" },
     },
     {
-      title: "Low-Light Enhancement for Urban Surveillance using Zero-DCE",
+      title: "Bias Mitigation in Financial Credit Scoring",
       description:
-        "Replicated and adapted the CVPR 2020 Zero-DCE model for unsupervised low-light image enhancement.",
-      tech: ["Python", "PyTorch", "Computer Vision", "Zero-DCE"],
-      impact: "Achieved 27.9 dB PSNR on low-light and DarkFace datasets.",
+        "Tested reweighting, massaging, SMOTE and threshold tuning on credit scoring models, with age as the protected attribute.",
+      impact:
+        "Random Forest reached 90.1% recall while cutting age-based outcome disparity by 23 percentage points.",
+      tech: ["Python", "Scikit-learn", "SMOTE", "Random Forest", "SVM"],
+      links: { github: null }, // repo is private: set to a URL string when public
+    },
+    {
+      title: "Wildfire Digital Twin",
+      team: "Team of 4",
+      description:
+        "Streams fire events and flags buildings at risk across 11.5M California footprints. I prepared the spatial data, designed the building categorization and built the H3 partitioning.",
+      impact: "P95 latency of about 19 seconds for 1,000 simulated fires.",
+      tech: ["Kafka", "Spark", "Apache Sedona", "DuckDB", "H3"],
+      links: { github: "https://github.com/KaleAnish/geospatial-streaming-wildfire-digital-twin" },
+    },
+    {
+      title: "Low-Light Image Enhancement",
+      team: "Team of 3",
+      description:
+        "A replication of the CVPR 2020 Zero-DCE paper, trained without paired images.",
+      impact: "Averaged 27.9 dB PSNR.",
+      tech: ["Python", "PyTorch", "Computer Vision"],
       links: { github: "https://github.com/KaleAnish/zero-dce-lowlight-enhancement" },
     },
     {
-      title: "Reinforcement Learning–Based Trading Strategy",
+      title: "RL Trading Strategy",
       description:
-        "Built a quantitative trading pipeline with market data, custom Gymnasium portfolio simulation, and transaction-cost modeling.",
-      tech: ["Python", "Reinforcement Learning", "Gymnasium", "Financial Data", "Backtesting"],
+        "A portfolio simulator with transaction costs, built to compare learned policies with simple baselines.",
       impact:
-        "Benchmarked learned policies against Buy-and-Hold and volatility-targeted strategies using CAGR, Sharpe, Sortino, max drawdown, and turnover.",
-      links: { github: "https://github.com/KaleAnish/finance-rl-agentx-newframework" },
+        "Compared with buy-and-hold and volatility targeting on Sharpe, Sortino and drawdown.",
+      tech: ["Python", "Reinforcement Learning", "Gymnasium"],
+      // Repo link to add later: https://github.com/KaleAnish/finance-rl-agentx-newframework
+      links: { github: null },
     },
-    {
-      title: "Real-Time Wildfire Resilience Digital Twin",
-      description:
-        "Designed a scalable wildfire decision-support architecture using streaming fire/weather data and geospatial risk computation.",
-      tech: ["Kafka", "Spark Structured Streaming", "Apache Sedona", "Geospatial Analytics", "Dashboarding"],
-      impact:
-        "Demonstrates real-time risk mapping and simulation-mode architecture for emergency response workflows.",
-      links: { github: "https://github.com/KaleAnish/geospatial-streaming-wildfire-digital-twin" },
-    },
-  ],
+  ] as Project[],
 
   // ---------------------------------------------------------------------------
   // PUBLICATIONS
@@ -209,7 +293,7 @@ export const PORTFOLIO = {
           "https://yeabrics.org/en/commentaries-en/the-role-of-renewable-energy-in-africas-development/",
       },
     },
-  ],
+  ] as Publication[],
 
   // ---------------------------------------------------------------------------
   // CERTIFICATIONS
@@ -236,8 +320,8 @@ export const PORTFOLIO = {
       link: null,
     },
     {
-      title: "EY CAFTA Finance and Treasury Bootcamp 2024",
-      issuer: "EY",
+      title: "Certificate in Applied Finance, Treasury & Analytics (CAFTA)",
+      issuer: "Ernst & Young (EY)",
       issued: "03/2024",
       expiry: null,
       credentialId: null,
@@ -251,7 +335,7 @@ export const PORTFOLIO = {
   // ---------------------------------------------------------------------------
   beyondWork: {
     description:
-      "Beyond my technical work, I am an avid traveller and aviation enthusiast with a strong interest in plane spotting and documenting aircraft and airline operations. Through my Instagram platform @pnq.spotter, I share aviation photography, flight reviews, and insights on developments across India and the United States. My work has been recognised and featured by airlines, airports, and government officials, reflecting both the reach and credibility of my contributions to the aviation community.",
+      "I'm a plane spotter. On Instagram, @pnq.spotter, I share aviation photos, flight reviews and airline news from India and the US. My work has been featured by airlines, airports and government officials. Off camera, I'm usually tracking flights or digging through ADS-B data. Fellow aviation nerds, say hi.",
     instagram: "https://www.instagram.com/pnq.spotter/",
   },
 
@@ -262,6 +346,6 @@ export const PORTFOLIO = {
   // ---------------------------------------------------------------------------
   contact: {
     tagline:
-      "I am open to opportunities in Data Science, Machine Learning, Data Analysis, Business Analytics, Business Operations, Applied AI, Geospatial Data Systems and similar allied domains. I am authorized to work in the United States and open to relocation across the U.S.",
+      "I am open to opportunities in Data Science, Machine Learning, Applied AI, Forward Deployed Engineering, Software Engineering, Data Analysis, Business Analytics, Business Operations, Geospatial Data Systems and similar allied domains. I am authorized to work in the United States and open to relocation across the U.S. Always happy to connect with people in ML, GenAI, software and fintech too.",
   },
 };

@@ -8,20 +8,21 @@ import { Publications } from "../components/Publications";
 import { Certifications } from "../components/Certifications";
 import { BeyondWork } from "../components/BeyondWork";
 import { Contact, Footer } from "../components/Contact";
+import { Reveal } from "../components/Reveal";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Publications />
-      <Certifications />
-      <BeyondWork />
-      <Contact />
+      <Reveal><About /></Reveal>
+      <Reveal><Skills /></Reveal>
+      <Reveal><Experience /></Reveal>
+      <Reveal><Projects /></Reveal>
+      <Reveal><Publications /></Reveal>
+      <Reveal><Certifications /></Reveal>
+      <Reveal><BeyondWork /></Reveal>
+      <Reveal><Contact /></Reveal>
       <Footer />
     </main>
   );

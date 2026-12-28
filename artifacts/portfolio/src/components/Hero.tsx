@@ -8,7 +8,7 @@ function HeroImage() {
   if (!errored) {
     return (
       <img
-        src="/images/outdoor.png"
+        src="/images/outdoor.jpg"
         alt="Anish Kale standing outdoors in a mountainous snowy landscape"
         onError={() => setErrored(true)}
         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", display: "block" }}
@@ -17,7 +17,7 @@ function HeroImage() {
   }
 
   return (
-    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-100 via-sky-50 to-teal-50">
+    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary to-muted">
       <span className="text-5xl md:text-7xl font-bold text-primary/50 select-none tracking-tight">
         AK
       </span>

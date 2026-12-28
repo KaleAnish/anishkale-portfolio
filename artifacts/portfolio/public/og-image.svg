@@ -24,7 +24,7 @@
 
   <text
     x="80" y="218"
-    font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
+    font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
     font-size="96"
     font-weight="700"
     fill="#f8fafc"
@@ -35,28 +35,28 @@
 
   <text
     x="80" y="310"
-    font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
+    font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
     font-size="30"
     font-weight="400"
     fill="#94a3b8"
     letter-spacing="0.5"
-  >Data Science  ·  ML  ·  Analytics</text>
+  >AI, Machine Learning &amp; Data Engineer</text>
 
   <text
     x="80" y="358"
-    font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
+    font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
     font-size="30"
     font-weight="400"
     fill="#94a3b8"
     letter-spacing="0.5"
-  >Geospatial &amp; Multimodal AI</text>
+  >Creator of FinanceRAG</text>
 
   <rect x="80" y="490" width="1040" height="1" fill="#ffffff" fill-opacity="0.08"/>
 
-  <rect x="80" y="518" width="218" height="46" rx="23" fill="url(#pill)"/>
+  <rect x="80" y="518" width="250" height="46" rx="23" fill="url(#pill)"/>
   <text
-    x="189" y="547"
-    font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
+    x="205" y="547"
+    font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
     font-size="22"
     font-weight="500"
     fill="#38bdf8"
@@ -68,7 +68,7 @@
   <rect x="980" y="518" width="140" height="46" rx="8" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.3"/>
   <text
     x="1050" y="547"
-    font-family="'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
+    font-family="Inter, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif"
     font-size="19"
     font-weight="600"
     fill="#38bdf8"

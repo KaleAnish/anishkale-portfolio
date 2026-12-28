@@ -1,6 +1,12 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { PORTFOLIO } from "../data/portfolio";
-import { Menu, X, FileText, ChevronDown } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
+import { Menu, X, FileText, ChevronDown, Moon, Search, Sun } from "lucide-react";
+
+// Loaded only when someone opens it, so it does not slow the page down.
+const CommandMenu = lazy(() => import("./CommandMenu"));
+
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -26,18 +32,45 @@ function NavAvatar() {
   }
 
   return (
-    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 via-sky-50 to-teal-50 border border-border/60 flex items-center justify-center shrink-0">
+    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-muted border border-border/60 flex items-center justify-center shrink-0">
       <span className="text-xs font-bold text-primary/60 select-none">AK</span>
     </div>
+  );
+}
+
+function ThemeToggle() {
+  const { dark, toggle } = useTheme();
+  return (
+    <button
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+      className="flex items-center justify-center h-9 rounded-md border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors w-9"
+    >
+      {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+    </button>
   );
 }
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const { resumeDataML, resumeFinConsulting } = PORTFOLIO.personalInfo;
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
+    <>
     <nav className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-md">
       <div className="container mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         <a href="#hero" className="flex items-center gap-2.5">
@@ -47,7 +80,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className="hover:text-primary transition-colors">
               {link.label}
@@ -55,7 +88,17 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
+          <button
+            onClick={() => setCommandOpen(true)}
+            aria-label="Open quick menu"
+            title="Quick menu"
+            className="flex items-center justify-center h-9 rounded-md border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors gap-1.5 px-2.5 text-xs font-mono"
+          >
+            <Search className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="inline">{IS_MAC ? "⌘K" : "Ctrl K"}</span>
+          </button>
+          <ThemeToggle />
           <div className="relative">
             <button
               onClick={() => setResumeOpen((o) => !o)}
@@ -94,17 +137,20 @@ export function Navbar() {
           </div>
         </div>
 
-        <button
-          className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            className="p-2 text-foreground hover:text-primary transition-colors"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-border bg-background px-4 pb-6 pt-4 space-y-1">
+        <div className="lg:hidden border-t border-border bg-background px-4 pb-6 pt-4 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -138,5 +184,11 @@ export function Navbar() {
         </div>
       )}
     </nav>
+    {commandOpen && (
+      <Suspense fallback={null}>
+        <CommandMenu open onOpenChange={setCommandOpen} sections={NAV_LINKS} />
+      </Suspense>
+    )}
+    </>
   );
 }

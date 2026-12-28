@@ -1,5 +1,5 @@
 import { PORTFOLIO } from "../data/portfolio";
-import { GraduationCap } from "lucide-react";
+import { ExternalLink, GraduationCap } from "lucide-react";
 
 export function Experience() {
   const { experience, education } = PORTFOLIO;
@@ -61,6 +61,22 @@ export function Experience() {
                   <li key={i} className="leading-relaxed pl-1 text-sm">{bullet}</li>
                 ))}
               </ul>
+
+              {exp.links && (
+                <div className="flex flex-wrap gap-3 mt-4 pl-5">
+                  {exp.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-border rounded hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-colors"
+                    >
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" /> {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

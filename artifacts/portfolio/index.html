@@ -2,16 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Anish Kale | Data Science, ML &amp; Geospatial AI</title>
-    <meta name="description" content="Portfolio of Anish Kale — Data Science, Machine Learning, Multimodal AI, Geospatial Analytics, and applied data systems." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anish A. Kale | AI, Machine Learning &amp; Data Engineer</title>
+    <meta name="description" content="Anish A. Kale builds data pipelines, ML systems and the software around them. See FinanceRAG, a live tool that answers questions about SEC filings with cited sources." />
     <meta name="author" content="Anish A. Kale" />
     <meta name="theme-color" content="#1e3a5f" />
 
+    <!-- Sets dark or light before the page draws, so it never flashes the wrong one -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+
     <link rel="canonical" href="https://www.anishkale.dev/" />
 
-    <meta property="og:title" content="Anish Kale | Data Science, ML &amp; Geospatial AI" />
-    <meta property="og:description" content="Portfolio of Anish Kale — Data Science, Machine Learning, Multimodal AI, Geospatial Analytics, and applied data systems." />
+    <meta property="og:title" content="Anish A. Kale | AI, Machine Learning &amp; Data Engineer" />
+    <meta property="og:description" content="Anish A. Kale builds data pipelines, ML systems and the software around them. See FinanceRAG, a live tool that answers questions about SEC filings with cited sources." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.anishkale.dev/" />
     <meta property="og:site_name" content="Anish Kale" />
@@ -23,19 +33,18 @@
     <meta property="og:image:alt" content="Anish Kale portfolio preview image" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Anish Kale | Data Science, ML &amp; Geospatial AI" />
-    <meta name="twitter:description" content="Portfolio of Anish Kale — Data Science, Machine Learning, Multimodal AI, Geospatial Analytics, and applied data systems." />
+    <meta name="twitter:title" content="Anish A. Kale | AI, Machine Learning &amp; Data Engineer" />
+    <meta name="twitter:description" content="Anish A. Kale builds data pipelines, ML systems and the software around them. See FinanceRAG, a live tool that answers questions about SEC filings with cited sources." />
     <meta name="twitter:image" content="https://www.anishkale.dev/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preload" as="image" href="/images/headshot.jpg" />
-    <link rel="preload" as="image" href="/images/outdoor.png" />
+    <link rel="preload" as="image" href="/images/outdoor.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BQH2FN569"></script>
@@ -52,8 +61,8 @@
       "@type": "Person",
       "name": "Anish A. Kale",
       "url": "https://www.anishkale.dev/",
-      "jobTitle": "Data Scientist & Machine Learning Engineer",
-      "description": "Portfolio of Anish Kale — Data Science, Machine Learning, Multimodal AI, Geospatial Analytics, and applied data systems.",
+      "jobTitle": "AI, Machine Learning & Data Engineer",
+      "description": "Anish A. Kale builds data pipelines, ML systems and the software around them. See FinanceRAG, a live tool that answers questions about SEC filings with cited sources.",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "University of California, Riverside"

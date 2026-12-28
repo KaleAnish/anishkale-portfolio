@@ -80,7 +80,7 @@
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: 'Space Mono', monospace;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --radius: 0.25rem;
 
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -94,7 +94,57 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
+.dark {
+  color-scheme: dark;
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 215 35% 8%;
+  --foreground: 210 25% 93%;
+  --border: 215 22% 20%;
+  --card: 215 30% 11%;
+  --card-foreground: 210 25% 93%;
+  --card-border: 215 22% 20%;
+  --popover: 215 30% 11%;
+  --popover-foreground: 210 25% 93%;
+  --popover-border: 215 22% 20%;
+  --primary: 190 65% 62%;
+  --primary-foreground: 215 40% 10%;
+  --secondary: 215 22% 18%;
+  --secondary-foreground: 210 20% 86%;
+  --muted: 215 22% 17%;
+  --muted-foreground: 214 15% 68%;
+  --accent: 190 65% 62%;
+  --accent-foreground: 215 40% 10%;
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 210 20% 98%;
+  --input: 215 22% 22%;
+  --ring: 190 65% 62%;
+}
+
+/* Sections fade in as they scroll into view (see components/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto !important; }
+}
+
 html {
+  scroll-padding-top: 4rem;
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
