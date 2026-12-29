@@ -342,10 +342,11 @@ export const PORTFOLIO = {
   // ---------------------------------------------------------------------------
   // CONTACT
   // tagline: the opportunity / availability statement shown in "Let's Connect".
+  // Put \n\n where you want a new paragraph.
   // Update this whenever your job search status or target roles change.
   // ---------------------------------------------------------------------------
   contact: {
     tagline:
-      "I am open to opportunities in Data Science, Machine Learning, Applied AI, Forward Deployed Engineering, Software Engineering, Data Analysis, Business Analytics, Business Operations, Geospatial Data Systems and similar allied domains. I am authorized to work in the United States and open to relocation across the U.S. Always happy to connect with people in ML, GenAI, software and fintech too.",
+      "I am open to opportunities in Data Science, Machine Learning, Applied AI, Forward Deployed Engineering, Software Engineering, Data Analysis, Business Analytics, Business Operations, Geospatial Data Systems and similar allied domains.\n\nI am authorized to work in the United States and open to relocation across the U.S. Always happy to connect with people in ML, GenAI, software and fintech too.",
   },
 };

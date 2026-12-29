@@ -17,9 +17,11 @@ export function Contact() {
         <h2 className="text-4xl font-bold mb-6 text-foreground">
           Let's Connect
         </h2>
-        <p className="text-muted-foreground text-base mb-10 max-w-lg leading-relaxed">
-          {tagline}
-        </p>
+        <div className="text-muted-foreground text-base mb-10 max-w-xl leading-relaxed space-y-4">
+          {tagline.split("\n\n").map((paragraph) => (
+            <p key={paragraph} className="text-balance">{paragraph}</p>
+          ))}
+        </div>
         <div className="flex flex-wrap justify-center gap-4">
           <a
             href={`mailto:${email}?subject=Reaching%20out%20from%20your%20portfolio`}
